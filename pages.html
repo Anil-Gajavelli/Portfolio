@@ -1,0 +1,1490 @@
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { 
+    ArrowRight, Download, Github, Linkedin, Mail, Phone, MapPin,
+    Code2, Database, Globe, Terminal, ChevronDown,
+    ExternalLink, Award, GraduationCap, Briefcase, Send, Menu, X,
+    Zap, Layers, Star, Sparkles, ArrowUpRight, Clock, CheckCircle,
+    Coffee, Heart, Users, Target, BookOpen, Play, MousePointer
+} from 'lucide-react';
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+
+// ============================================
+// ANIMATED BACKGROUND COMPONENTS
+// ============================================
+
+const AnimatedBackground = () => {
+    return (
+        <div className="fixed inset-0 overflow-hidden pointer-events-none">
+            {/* Gradient Mesh */}
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-900/20 via-slate-950 to-slate-950" />
+            
+            {/* Animated Gradient Orbs */}
+            <motion.div
+                className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] rounded-full"
+                style={{
+                    background: 'radial-gradient(circle, rgba(251,146,60,0.15) 0%, transparent 70%)',
+                }}
+                animate={{
+                    scale: [1, 1.2, 1],
+                    x: [0, 50, 0],
+                    y: [0, 30, 0],
+                }}
+                transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <motion.div
+                className="absolute bottom-[-20%] left-[-10%] w-[500px] h-[500px] rounded-full"
+                style={{
+                    background: 'radial-gradient(circle, rgba(168,85,247,0.15) 0%, transparent 70%)',
+                }}
+                animate={{
+                    scale: [1, 1.3, 1],
+                    x: [0, -30, 0],
+                    y: [0, -50, 0],
+                }}
+                transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+            />
+            <motion.div
+                className="absolute top-[40%] left-[30%] w-[400px] h-[400px] rounded-full"
+                style={{
+                    background: 'radial-gradient(circle, rgba(34,197,94,0.1) 0%, transparent 70%)',
+                }}
+                animate={{
+                    scale: [1, 1.4, 1],
+                    rotate: [0, 180, 360],
+                }}
+                transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+            />
+
+            {/* Floating Particles */}
+            {[...Array(30)].map((_, i) => (
+                <motion.div
+                    key={i}
+                    className="absolute w-1 h-1 bg-gradient-to-r from-amber-400 to-orange-500 rounded-full"
+                    style={{
+                        left: `${Math.random() * 100}%`,
+                        top: `${Math.random() * 100}%`,
+                    }}
+                    animate={{
+                        y: [0, -150, 0],
+                        x: [0, Math.random() * 50 - 25, 0],
+                        opacity: [0, 1, 0],
+                        scale: [0, 1 + Math.random(), 0],
+                    }}
+                    transition={{
+                        duration: 4 + Math.random() * 6,
+                        repeat: Infinity,
+                        delay: Math.random() * 5,
+                        ease: "easeInOut",
+                    }}
+                />
+            ))}
+
+            {/* Grid Pattern */}
+            <div 
+                className="absolute inset-0 opacity-[0.02]"
+                style={{
+                    backgroundImage: `
+                        linear-gradient(rgba(251,146,60,0.5) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(251,146,60,0.5) 1px, transparent 1px)
+                    `,
+                    backgroundSize: '80px 80px',
+                }}
+            />
+
+            {/* Noise Texture */}
+            <div className="absolute inset-0 opacity-[0.03] bg-[url('data:image/svg+xml,%3Csvg viewBox=%220 0 256 256%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22/%3E%3C/svg%3E')]" />
+        </div>
+    );
+};
+
+// ============================================
+// NAVIGATION
+// ============================================
+
+const Navigation = ({ activeSection }) => {
+    const [isOpen, setIsOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
+
+    useEffect(() => {
+        const handleScroll = () => setScrolled(window.scrollY > 50);
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    const navItems = [
+        { name: 'Home', id: 'home' },
+        { name: 'About', id: 'about' },
+        { name: 'Skills', id: 'skills' },
+        { name: 'Projects', id: 'projects' },
+        { name: 'Experience', id: 'experience' },
+        { name: 'Contact', id: 'contact' },
+    ];
+
+    const scrollToSection = (id) => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+        setIsOpen(false);
+    };
+
+    return (
+        <motion.nav
+            initial={{ y: -100 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${
+                scrolled 
+                    ? 'bg-slate-950/70 backdrop-blur-2xl border-b border-white/5 shadow-2xl shadow-black/20' 
+                    : ''
+            }`}
+        >
+            <div className="max-w-7xl mx-auto px-6 lg:px-8">
+                <div className="flex items-center justify-between h-20">
+                    {/* Logo */}
+                    <motion.button
+                        onClick={() => scrollToSection('home')}
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        className="flex items-center gap-3 group"
+                    >
+                        <div className="relative">
+                            <div className="w-11 h-11 bg-gradient-to-br from-amber-400 via-orange-500 to-red-500 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/25 group-hover:shadow-orange-500/40 transition-shadow">
+                                <span className="text-white font-bold text-xl">A</span>
+                            </div>
+                            <motion.div
+                                className="absolute inset-0 bg-gradient-to-br from-amber-400 to-orange-500 rounded-xl blur-xl opacity-0 group-hover:opacity-50 transition-opacity"
+                            />
+                        </div>
+                        <div className="hidden sm:block">
+                            <p className="font-bold text-white text-lg leading-none">Anil Kumar</p>
+                            <p className="text-xs text-slate-500 mt-0.5">Developer</p>
+                        </div>
+                    </motion.button>
+
+                    {/* Desktop Navigation */}
+                    <div className="hidden lg:flex items-center">
+                        <div className="flex items-center bg-white/5 backdrop-blur-sm rounded-full p-1.5 border border-white/5">
+                            {navItems.map((item) => (
+                                <button
+                                    key={item.id}
+                                    onClick={() => scrollToSection(item.id)}
+                                    className={`relative px-5 py-2 text-sm font-medium transition-all duration-300 rounded-full ${
+                                        activeSection === item.id
+                                            ? 'text-slate-900'
+                                            : 'text-slate-400 hover:text-white'
+                                    }`}
+                                >
+                                    {activeSection === item.id && (
+                                        <motion.div
+                                            layoutId="navPill"
+                                            className="absolute inset-0 bg-gradient-to-r from-amber-400 to-orange-500 rounded-full"
+                                            transition={{ type: "spring", bounce: 0.25, duration: 0.5 }}
+                                        />
+                                    )}
+                                    <span className="relative z-10">{item.name}</span>
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Right Side */}
+                    <div className="hidden lg:flex items-center gap-3">
+                        <div className="flex items-center gap-1 mr-2">
+                            <motion.a
+                                href="https://github.com/Anil-Gajavelli"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                whileHover={{ scale: 1.1, y: -2 }}
+                                className="p-2.5 text-slate-500 hover:text-white hover:bg-white/5 rounded-xl transition-all"
+                            >
+                                <Github className="w-5 h-5" />
+                            </motion.a>
+                            <motion.a
+                                href="https://linkedin.com/in/anil-gajavelli"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                whileHover={{ scale: 1.1, y: -2 }}
+                                className="p-2.5 text-slate-500 hover:text-white hover:bg-white/5 rounded-xl transition-all"
+                            >
+                                <Linkedin className="w-5 h-5" />
+                            </motion.a>
+                        </div>
+                        <motion.button
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.98 }}
+                            onClick={() => scrollToSection('contact')}
+                            className="px-6 py-2.5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white text-sm font-semibold rounded-full shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 transition-all"
+                        >
+                            Hire Me
+                        </motion.button>
+                    </div>
+
+                    {/* Mobile Menu Toggle */}
+                    <motion.button
+                        whileTap={{ scale: 0.9 }}
+                        onClick={() => setIsOpen(!isOpen)}
+                        className="lg:hidden p-2.5 text-slate-400 hover:text-white hover:bg-white/5 rounded-xl transition-all"
+                    >
+                        {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                    </motion.button>
+                </div>
+            </div>
+
+            {/* Mobile Menu */}
+            <AnimatePresence>
+                {isOpen && (
+                    <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.3 }}
+                        className="lg:hidden bg-slate-950/95 backdrop-blur-2xl border-t border-white/5"
+                    >
+                        <div className="px-6 py-6 space-y-2">
+                            {navItems.map((item, index) => (
+                                <motion.button
+                                    key={item.id}
+                                    initial={{ opacity: 0, x: -20 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{ delay: index * 0.05 }}
+                                    onClick={() => scrollToSection(item.id)}
+                                    className={`block w-full text-left px-4 py-3.5 rounded-xl text-base font-medium transition-all ${
+                                        activeSection === item.id
+                                            ? 'bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-400 border border-amber-500/20'
+                                            : 'text-slate-400 hover:text-white hover:bg-white/5'
+                                    }`}
+                                >
+                                    {item.name}
+                                </motion.button>
+                            ))}
+                            <motion.button
+                                initial={{ opacity: 0, x: -20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: 0.3 }}
+                                onClick={() => scrollToSection('contact')}
+                                className="w-full mt-4 px-6 py-3.5 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-semibold rounded-xl"
+                            >
+                                Hire Me
+                            </motion.button>
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </motion.nav>
+    );
+};
+
+// ============================================
+// HERO SECTION
+// ============================================
+
+const HeroSection = () => {
+    const roles = ["Full-Stack Developer", "Java Developer", "React Developer", "Problem Solver"];
+    const [currentRole, setCurrentRole] = useState(0);
+    const [displayText, setDisplayText] = useState('');
+    const [isDeleting, setIsDeleting] = useState(false);
+
+    useEffect(() => {
+        const role = roles[currentRole];
+        const timeout = setTimeout(() => {
+            if (!isDeleting) {
+                if (displayText.length < role.length) {
+                    setDisplayText(role.slice(0, displayText.length + 1));
+                } else {
+                    setTimeout(() => setIsDeleting(true), 2000);
+                }
+            } else {
+                if (displayText.length > 0) {
+                    setDisplayText(displayText.slice(0, -1));
+                } else {
+                    setIsDeleting(false);
+                    setCurrentRole((prev) => (prev + 1) % roles.length);
+                }
+            }
+        }, isDeleting ? 50 : 100);
+
+        return () => clearTimeout(timeout);
+    }, [displayText, isDeleting, currentRole]);
+
+    return (
+        <section id="home" className="min-h-screen flex items-center justify-center relative pt-20">
+            <div className="max-w-7xl mx-auto px-6 lg:px-8 py-20">
+                <div className="grid lg:grid-cols-2 gap-16 items-center">
+                    {/* Left Content */}
+                    <motion.div
+                        initial={{ opacity: 0, x: -50 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                        {/* Status Badge */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.2 }}
+                            className="inline-flex items-center gap-3 px-4 py-2 bg-gradient-to-r from-emerald-500/10 to-green-500/10 border border-emerald-500/20 rounded-full mb-8"
+                        >
+                            <span className="relative flex h-2.5 w-2.5">
+                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+                            </span>
+                            <span className="text-emerald-400 text-sm font-medium">Open to opportunities</span>
+                        </motion.div>
+
+                        {/* Greeting */}
+                        <motion.p
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.3 }}
+                            className="text-slate-500 text-lg mb-4"
+                        >
+                            👋 Hello, I'm
+                        </motion.p>
+
+                        {/* Name */}
+                        <motion.h1
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.4 }}
+                            className="text-5xl sm:text-6xl lg:text-7xl font-bold mb-6"
+                        >
+                            <span className="text-white">Anil Kumar</span>
+                            <br />
+                            <span className="bg-gradient-to-r from-amber-400 via-orange-500 to-red-500 bg-clip-text text-transparent">
+                                Gajavelli
+                            </span>
+                        </motion.h1>
+
+                        {/* Typing Role */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.5 }}
+                            className="h-10 mb-8"
+                        >
+                            <p className="text-xl sm:text-2xl text-slate-400">
+                                I'm a{' '}
+                                <span className="text-amber-400 font-medium">
+                                    {displayText}
+                                </span>
+                                <motion.span
+                                    animate={{ opacity: [1, 0] }}
+                                    transition={{ duration: 0.5, repeat: Infinity }}
+                                    className="text-amber-400 ml-0.5"
+                                >
+                                    |
+                                </motion.span>
+                            </p>
+                        </motion.div>
+
+                        {/* Description */}
+                        <motion.p
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.6 }}
+                            className="text-slate-500 text-lg leading-relaxed mb-10 max-w-lg"
+                        >
+                            Final-year IT student passionate about crafting efficient, scalable applications. 
+                            I transform complex problems into elegant solutions using modern technologies.
+                        </motion.p>
+
+                        {/* CTA Buttons */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.7 }}
+                            className="flex flex-wrap gap-4 mb-12"
+                        >
+                            <motion.button
+                                whileHover={{ scale: 1.02, y: -2 }}
+                                whileTap={{ scale: 0.98 }}
+                                onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
+                                className="group px-8 py-4 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-semibold rounded-2xl shadow-xl shadow-orange-500/25 hover:shadow-orange-500/40 transition-all flex items-center gap-2"
+                            >
+                                View My Work
+                                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                            </motion.button>
+                            
+                            <motion.a
+                                href="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/user_692be088cb4cd92c7f3c82b1/e7c5163d7_anil_gaja1.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                whileHover={{ scale: 1.02, y: -2 }}
+                                whileTap={{ scale: 0.98 }}
+                                className="px-8 py-4 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white font-semibold rounded-2xl transition-all flex items-center gap-2"
+                            >
+                                <Download className="w-5 h-5" />
+                                Resume
+                            </motion.a>
+                        </motion.div>
+
+                        {/* Social Links */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.8 }}
+                            className="flex items-center gap-3"
+                        >
+                            <span className="text-slate-600 text-sm">Connect with me:</span>
+                            <div className="flex gap-2">
+                                {[
+                                    { icon: Github, href: "https://github.com/Anil-Gajavelli", color: "hover:bg-slate-700" },
+                                    { icon: Linkedin, href: "https://linkedin.com/in/anil-gajavelli", color: "hover:bg-blue-600" },
+                                    { icon: Mail, href: "mailto:anilgajavelli@gmail.com", color: "hover:bg-red-500" },
+                                    { icon: Phone, href: "tel:+919121754035", color: "hover:bg-emerald-500" },
+                                ].map((social, index) => (
+                                    <motion.a
+                                        key={index}
+                                        href={social.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        whileHover={{ scale: 1.1, y: -3 }}
+                                        whileTap={{ scale: 0.9 }}
+                                        className={`p-3 bg-white/5 border border-white/10 rounded-xl text-slate-400 hover:text-white ${social.color} transition-all`}
+                                    >
+                                        <social.icon className="w-5 h-5" />
+                                    </motion.a>
+                                ))}
+                            </div>
+                        </motion.div>
+                    </motion.div>
+
+                    {/* Right Content - 3D Card */}
+                    <motion.div
+                        initial={{ opacity: 0, x: 50 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                        className="relative hidden lg:block"
+                    >
+                        <div className="relative">
+                            {/* Glow Effect */}
+                            <div className="absolute inset-0 bg-gradient-to-r from-amber-500/30 to-orange-500/30 rounded-3xl blur-3xl" />
+                            
+                            {/* Main Card */}
+                            <motion.div
+                                animate={{ y: [0, -10, 0] }}
+                                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                                className="relative"
+                            >
+                                <div className="bg-gradient-to-br from-slate-900 to-slate-950 border border-white/10 rounded-3xl p-8 shadow-2xl">
+                                    {/* Terminal Header */}
+                                    <div className="flex items-center gap-2 mb-6">
+                                        <div className="w-3 h-3 rounded-full bg-red-500" />
+                                        <div className="w-3 h-3 rounded-full bg-yellow-500" />
+                                        <div className="w-3 h-3 rounded-full bg-green-500" />
+                                        <span className="ml-4 text-slate-600 text-sm font-mono">developer.js</span>
+                                    </div>
+
+                                    {/* Code Content */}
+                                    <div className="font-mono text-sm space-y-2">
+                                        <p><span className="text-purple-400">const</span> <span className="text-amber-400">developer</span> <span className="text-white">=</span> <span className="text-slate-400">{'{'}</span></p>
+                                        <p className="pl-4"><span className="text-emerald-400">name</span><span className="text-slate-400">:</span> <span className="text-orange-300">"Anil Kumar"</span><span className="text-slate-400">,</span></p>
+                                        <p className="pl-4"><span className="text-emerald-400">role</span><span className="text-slate-400">:</span> <span className="text-orange-300">"Full-Stack Developer"</span><span className="text-slate-400">,</span></p>
+                                        <p className="pl-4"><span className="text-emerald-400">skills</span><span className="text-slate-400">:</span> <span className="text-slate-400">[</span><span className="text-orange-300">"Java"</span><span className="text-slate-400">,</span> <span className="text-orange-300">"React"</span><span className="text-slate-400">,</span> <span className="text-orange-300">"Node"</span><span className="text-slate-400">],</span></p>
+                                        <p className="pl-4"><span className="text-emerald-400">passion</span><span className="text-slate-400">:</span> <span className="text-orange-300">"Building cool stuff"</span><span className="text-slate-400">,</span></p>
+                                        <p className="pl-4"><span className="text-emerald-400">available</span><span className="text-slate-400">:</span> <span className="text-blue-400">true</span></p>
+                                        <p><span className="text-slate-400">{'}'}</span><span className="text-white">;</span></p>
+                                    </div>
+                                </div>
+                            </motion.div>
+
+                            {/* Floating Badges */}
+                            <motion.div
+                                animate={{ y: [0, -8, 0], x: [0, 5, 0] }}
+                                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                                className="absolute -top-4 -right-4 bg-gradient-to-r from-emerald-500 to-green-600 text-white px-4 py-2 rounded-xl shadow-lg shadow-emerald-500/25 font-medium text-sm flex items-center gap-2"
+                            >
+                                <CheckCircle className="w-4 h-4" />
+                                Available
+                            </motion.div>
+
+                            <motion.div
+                                animate={{ y: [0, 8, 0], x: [0, -5, 0] }}
+                                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                                className="absolute -bottom-4 -left-4 bg-gradient-to-r from-purple-500 to-violet-600 text-white px-4 py-2 rounded-xl shadow-lg shadow-purple-500/25 font-medium text-sm flex items-center gap-2"
+                            >
+                                <Star className="w-4 h-4" />
+                                4+ Projects
+                            </motion.div>
+                        </div>
+                    </motion.div>
+                </div>
+
+                {/* Scroll Indicator */}
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 1.5 }}
+                    className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2"
+                >
+                    <span className="text-slate-600 text-xs uppercase tracking-widest">Scroll to explore</span>
+                    <motion.div
+                        animate={{ y: [0, 8, 0] }}
+                        transition={{ duration: 1.5, repeat: Infinity }}
+                    >
+                        <MousePointer className="w-5 h-5 text-amber-500" />
+                    </motion.div>
+                </motion.div>
+            </div>
+        </section>
+    );
+};
+
+// ============================================
+// ABOUT SECTION
+// ============================================
+
+const AboutSection = () => {
+    const stats = [
+        { icon: Code2, value: '4+', label: 'Projects', color: 'from-amber-500 to-orange-600' },
+        { icon: Briefcase, value: '2+', label: 'Internships', color: 'from-purple-500 to-violet-600' },
+        { icon: Award, value: '3+', label: 'Certifications', color: 'from-emerald-500 to-green-600' },
+        { icon: Coffee, value: '500+', label: 'Cups of Coffee', color: 'from-pink-500 to-rose-600' },
+    ];
+
+    const qualities = [
+        { icon: Target, title: 'Problem Solver', desc: 'Breaking down complex challenges into elegant solutions' },
+        { icon: Users, title: 'Team Player', desc: 'Collaborating effectively in agile environments' },
+        { icon: Zap, title: 'Fast Learner', desc: 'Quickly adapting to new technologies and frameworks' },
+        { icon: Heart, title: 'Passionate', desc: 'Genuinely loving what I do every single day' },
+    ];
+
+    return (
+        <section id="about" className="py-32 relative">
+            <div className="max-w-7xl mx-auto px-6 lg:px-8">
+                {/* Section Header */}
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="text-center mb-20"
+                >
+                    <span className="inline-flex items-center gap-2 px-4 py-2 bg-amber-500/10 border border-amber-500/20 rounded-full text-amber-400 text-sm font-medium mb-6">
+                        <Sparkles className="w-4 h-4" />
+                        Get to know me
+                    </span>
+                    <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
+                        About <span className="bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">Me</span>
+                    </h2>
+                    <p className="text-slate-500 text-lg max-w-2xl mx-auto">
+                        A passionate developer who loves turning ideas into reality through code
+                    </p>
+                </motion.div>
+
+                <div className="grid lg:grid-cols-2 gap-16 items-center mb-20">
+                    {/* Left - Image/Visual */}
+                    <motion.div
+                        initial={{ opacity: 0, x: -50 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        className="relative"
+                    >
+                        <div className="relative">
+                            {/* Decorative Elements */}
+                            <div className="absolute -inset-4 bg-gradient-to-r from-amber-500/20 to-purple-500/20 rounded-3xl blur-2xl" />
+                            
+                            <div className="relative bg-gradient-to-br from-slate-900 to-slate-950 border border-white/10 rounded-3xl p-10 overflow-hidden">
+                                {/* Pattern */}
+                                <div className="absolute inset-0 opacity-5">
+                                    <div className="absolute inset-0" style={{
+                                        backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)',
+                                        backgroundSize: '32px 32px'
+                                    }} />
+                                </div>
+
+                                {/* Avatar */}
+                                <div className="relative flex items-center justify-center mb-8">
+                                    <div className="w-40 h-40 bg-gradient-to-br from-amber-400 via-orange-500 to-red-500 rounded-3xl flex items-center justify-center shadow-2xl shadow-orange-500/30">
+                                        <span className="text-7xl font-bold text-white">A</span>
+                                    </div>
+                                </div>
+
+                                {/* Info */}
+                                <div className="text-center">
+                                    <h3 className="text-2xl font-bold text-white mb-2">Anil Kumar Gajavelli</h3>
+                                    <p className="text-amber-400 font-medium mb-4">Full-Stack Developer</p>
+                                    <div className="flex items-center justify-center gap-2 text-slate-500 text-sm">
+                                        <MapPin className="w-4 h-4" />
+                                        <span>Andhra Pradesh, India</span>
+                                    </div>
+                                </div>
+
+                                {/* Stats Grid */}
+                                <div className="grid grid-cols-2 gap-4 mt-8">
+                                    {stats.map((stat, index) => (
+                                        <motion.div
+                                            key={index}
+                                            initial={{ opacity: 0, scale: 0.8 }}
+                                            whileInView={{ opacity: 1, scale: 1 }}
+                                            viewport={{ once: true }}
+                                            transition={{ delay: index * 0.1 }}
+                                            whileHover={{ scale: 1.05, y: -5 }}
+                                            className="bg-white/5 border border-white/10 rounded-2xl p-4 text-center hover:border-white/20 transition-all"
+                                        >
+                                            <div className={`w-10 h-10 bg-gradient-to-r ${stat.color} rounded-xl flex items-center justify-center mx-auto mb-3`}>
+                                                <stat.icon className="w-5 h-5 text-white" />
+                                            </div>
+                                            <p className="text-2xl font-bold text-white">{stat.value}</p>
+                                            <p className="text-slate-500 text-sm">{stat.label}</p>
+                                        </motion.div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </motion.div>
+
+                    {/* Right - Content */}
+                    <motion.div
+                        initial={{ opacity: 0, x: 50 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        className="space-y-6"
+                    >
+                        <h3 className="text-3xl font-bold text-white">
+                            Building the future, one line of code at a time
+                        </h3>
+
+                        <div className="space-y-4 text-slate-400 text-lg leading-relaxed">
+                            <p>
+                                I'm a <span className="text-white font-medium">final-year Information Technology student</span> at Bapatla Engineering College, driven by an insatiable curiosity for technology and innovation.
+                            </p>
+                            <p>
+                                My journey began with simple programs and has evolved into building <span className="text-amber-400">full-stack applications</span> that solve real-world problems. I specialize in <span className="text-amber-400">Java</span>, <span className="text-purple-400">React</span>, and <span className="text-emerald-400">Node.js</span>.
+                            </p>
+                            <p>
+                                Beyond coding, I'm an <span className="text-white font-medium">active member of my college's Coding Club</span>, where I mentor juniors and participate in hackathons. I believe in the power of community and continuous learning.
+                            </p>
+                        </div>
+
+                        {/* Education Highlights */}
+                        <div className="space-y-4 pt-6">
+                            <motion.div
+                                whileHover={{ x: 10 }}
+                                className="flex items-center gap-4 p-4 bg-white/5 border border-white/10 rounded-2xl hover:border-amber-500/30 transition-all"
+                            >
+                                <div className="p-3 bg-gradient-to-r from-amber-500 to-orange-600 rounded-xl">
+                                    <GraduationCap className="w-6 h-6 text-white" />
+                                </div>
+                                <div>
+                                    <p className="text-white font-semibold">B.Tech in Information Technology</p>
+                                    <p className="text-slate-500 text-sm">Bapatla Engineering College • 2022-2026</p>
+                                </div>
+                            </motion.div>
+
+                            <motion.div
+                                whileHover={{ x: 10 }}
+                                className="flex items-center gap-4 p-4 bg-white/5 border border-white/10 rounded-2xl hover:border-purple-500/30 transition-all"
+                            >
+                                <div className="p-3 bg-gradient-to-r from-purple-500 to-violet-600 rounded-xl">
+                                    <Award className="w-6 h-6 text-white" />
+                                </div>
+                                <div>
+                                    <p className="text-white font-semibold">Oracle Certified Associate</p>
+                                    <p className="text-slate-500 text-sm">Java Programming Certification</p>
+                                </div>
+                            </motion.div>
+                        </div>
+                    </motion.div>
+                </div>
+
+                {/* Qualities Grid */}
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {qualities.map((quality, index) => (
+                        <motion.div
+                            key={index}
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: index * 0.1 }}
+                            whileHover={{ y: -10 }}
+                            className="group bg-gradient-to-br from-white/5 to-transparent border border-white/10 rounded-2xl p-6 hover:border-amber-500/30 transition-all"
+                        >
+                            <div className="w-12 h-12 bg-gradient-to-r from-amber-500/20 to-orange-500/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <quality.icon className="w-6 h-6 text-amber-400" />
+                            </div>
+                            <h4 className="text-white font-semibold text-lg mb-2">{quality.title}</h4>
+                            <p className="text-slate-500 text-sm">{quality.desc}</p>
+                        </motion.div>
+                    ))}
+                </div>
+            </div>
+        </section>
+    );
+};
+
+// ============================================
+// SKILLS SECTION
+// ============================================
+
+const SkillsSection = () => {
+    const skillCategories = [
+        {
+            title: 'Languages',
+            icon: Code2,
+            color: 'from-amber-500 to-orange-600',
+            shadowColor: 'shadow-orange-500/20',
+            skills: [
+                { name: 'Java', level: 90 },
+                { name: 'JavaScript', level: 85 },
+                { name: 'Python', level: 75 },
+                { name: 'C', level: 70 },
+                { name: 'SQL', level: 80 },
+            ],
+        },
+        {
+            title: 'Frontend',
+            icon: Globe,
+            color: 'from-purple-500 to-violet-600',
+            shadowColor: 'shadow-purple-500/20',
+            skills: [
+                { name: 'React.js', level: 85 },
+                { name: 'HTML5/CSS3', level: 90 },
+                { name: 'Bootstrap', level: 80 },
+                { name: 'Tailwind CSS', level: 75 },
+                { name: 'jQuery', level: 70 },
+            ],
+        },
+        {
+            title: 'Backend',
+            icon: Layers,
+            color: 'from-emerald-500 to-green-600',
+            shadowColor: 'shadow-emerald-500/20',
+            skills: [
+                { name: 'Spring Boot', level: 85 },
+                { name: 'Node.js', level: 80 },
+                { name: 'Express.js', level: 78 },
+                { name: 'REST APIs', level: 85 },
+                { name: 'Hibernate', level: 72 },
+            ],
+        },
+        {
+            title: 'Database',
+            icon: Database,
+            color: 'from-pink-500 to-rose-600',
+            shadowColor: 'shadow-pink-500/20',
+            skills: [
+                { name: 'MySQL', level: 85 },
+                { name: 'MongoDB', level: 78 },
+                { name: 'PostgreSQL', level: 75 },
+                { name: 'SQLite', level: 70 },
+            ],
+        },
+    ];
+
+    const tools = ['Git', 'GitHub', 'Docker', 'VS Code', 'IntelliJ IDEA', 'Postman', 'Maven', 'Linux'];
+
+    return (
+        <section id="skills" className="py-32 relative">
+            <div className="max-w-7xl mx-auto px-6 lg:px-8">
+                {/* Section Header */}
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="text-center mb-20"
+                >
+                    <span className="inline-flex items-center gap-2 px-4 py-2 bg-purple-500/10 border border-purple-500/20 rounded-full text-purple-400 text-sm font-medium mb-6">
+                        <Zap className="w-4 h-4" />
+                        My Arsenal
+                    </span>
+                    <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
+                        Skills & <span className="bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">Expertise</span>
+                    </h2>
+                    <p className="text-slate-500 text-lg max-w-2xl mx-auto">
+                        Technologies and tools I use to bring ideas to life
+                    </p>
+                </motion.div>
+
+                {/* Skills Grid */}
+                <div className="grid md:grid-cols-2 gap-8 mb-16">
+                    {skillCategories.map((category, index) => (
+                        <motion.div
+                            key={category.title}
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: index * 0.1 }}
+                            className="group relative"
+                        >
+                            <div className={`absolute inset-0 bg-gradient-to-r ${category.color} rounded-3xl blur-xl opacity-0 group-hover:opacity-20 transition-opacity duration-500`} />
+                            <div className="relative bg-gradient-to-br from-slate-900/80 to-slate-950/80 backdrop-blur-sm border border-white/10 rounded-3xl p-8 hover:border-white/20 transition-all">
+                                {/* Header */}
+                                <div className="flex items-center gap-4 mb-8">
+                                    <div className={`p-3 bg-gradient-to-r ${category.color} rounded-2xl shadow-lg ${category.shadowColor}`}>
+                                        <category.icon className="w-6 h-6 text-white" />
+                                    </div>
+                                    <h3 className="text-xl font-bold text-white">{category.title}</h3>
+                                </div>
+
+                                {/* Skills with Progress */}
+                                <div className="space-y-5">
+                                    {category.skills.map((skill, skillIndex) => (
+                                        <motion.div
+                                            key={skill.name}
+                                            initial={{ opacity: 0, x: -20 }}
+                                            whileInView={{ opacity: 1, x: 0 }}
+                                            viewport={{ once: true }}
+                                            transition={{ delay: skillIndex * 0.1 }}
+                                        >
+                                            <div className="flex justify-between items-center mb-2">
+                                                <span className="text-slate-300 font-medium">{skill.name}</span>
+                                                <span className="text-slate-500 text-sm">{skill.level}%</span>
+                                            </div>
+                                            <div className="h-2 bg-white/5 rounded-full overflow-hidden">
+                                                <motion.div
+                                                    initial={{ width: 0 }}
+                                                    whileInView={{ width: `${skill.level}%` }}
+                                                    viewport={{ once: true }}
+                                                    transition={{ duration: 1, delay: skillIndex * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                                                    className={`h-full bg-gradient-to-r ${category.color} rounded-full`}
+                                                />
+                                            </div>
+                                        </motion.div>
+                                    ))}
+                                </div>
+                            </div>
+                        </motion.div>
+                    ))}
+                </div>
+
+                {/* Tools Marquee */}
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    viewport={{ once: true }}
+                    className="relative"
+                >
+                    <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-slate-950 to-transparent z-10" />
+                    <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-slate-950 to-transparent z-10" />
+                    
+                    <div className="overflow-hidden py-8">
+                        <motion.div
+                            animate={{ x: [0, -1000] }}
+                            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                            className="flex gap-6"
+                        >
+                            {[...tools, ...tools, ...tools].map((tool, index) => (
+                                <div
+                                    key={index}
+                                    className="flex-shrink-0 px-6 py-3 bg-white/5 border border-white/10 rounded-xl text-slate-400 font-medium hover:text-white hover:border-amber-500/30 transition-all"
+                                >
+                                    {tool}
+                                </div>
+                            ))}
+                        </motion.div>
+                    </div>
+                </motion.div>
+            </div>
+        </section>
+    );
+};
+
+// ============================================
+// PROJECTS SECTION
+// ============================================
+
+const ProjectsSection = () => {
+    const projects = [
+        {
+            title: 'E-Commerce Platform',
+            description: 'Full-stack e-commerce application with user authentication, product catalog, shopping cart, and secure payment integration using JWT.',
+            tech: ['React.js', 'Node.js', 'MongoDB', 'Express.js', 'JWT'],
+            color: 'from-amber-500 to-orange-600',
+            icon: Globe,
+            stats: { users: '100+', features: '15+' },
+        },
+        {
+            title: 'Task Management System',
+            description: 'Collaborative project management tool with user roles, task prioritization, deadline reminders, and real-time progress tracking.',
+            tech: ['Spring Boot', 'PostgreSQL', 'Thymeleaf', 'JUnit'],
+            color: 'from-purple-500 to-violet-600',
+            icon: Layers,
+            stats: { coverage: '85%', features: '12+' },
+        },
+        {
+            title: 'Weather Monitoring App',
+            description: 'Real-time weather monitoring with API integration, interactive data visualization, and historical weather analysis.',
+            tech: ['Python', 'Flask', 'SQLite', 'Chart.js', 'API'],
+            color: 'from-emerald-500 to-green-600',
+            icon: Zap,
+            stats: { accuracy: '95%', apis: '3+' },
+        },
+        {
+            title: 'Student Management System',
+            description: 'Desktop application for managing student records with CRUD operations, optimized queries, and comprehensive reporting.',
+            tech: ['Java', 'MySQL', 'Swing GUI', 'JDBC'],
+            color: 'from-pink-500 to-rose-600',
+            icon: Database,
+            stats: { reliability: '+40%', records: '1000+' },
+        },
+    ];
+
+    return (
+        <section id="projects" className="py-32 relative">
+            <div className="max-w-7xl mx-auto px-6 lg:px-8">
+                {/* Section Header */}
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="text-center mb-20"
+                >
+                    <span className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full text-emerald-400 text-sm font-medium mb-6">
+                        <Code2 className="w-4 h-4" />
+                        My Work
+                    </span>
+                    <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
+                        Featured <span className="bg-gradient-to-r from-emerald-400 to-cyan-500 bg-clip-text text-transparent">Projects</span>
+                    </h2>
+                    <p className="text-slate-500 text-lg max-w-2xl mx-auto">
+                        A showcase of applications I've built with passion and dedication
+                    </p>
+                </motion.div>
+
+                {/* Projects Grid */}
+                <div className="grid lg:grid-cols-2 gap-8">
+                    {projects.map((project, index) => (
+                        <motion.div
+                            key={project.title}
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: index * 0.1 }}
+                            whileHover={{ y: -10 }}
+                            className="group relative"
+                        >
+                            {/* Glow Effect */}
+                            <div className={`absolute inset-0 bg-gradient-to-r ${project.color} rounded-3xl blur-2xl opacity-0 group-hover:opacity-20 transition-opacity duration-500`} />
+                            
+                            <div className="relative h-full bg-gradient-to-br from-slate-900/90 to-slate-950/90 backdrop-blur-sm border border-white/10 rounded-3xl p-8 hover:border-white/20 transition-all overflow-hidden">
+                                {/* Background Pattern */}
+                                <div className="absolute top-0 right-0 w-64 h-64 opacity-5">
+                                    <project.icon className="w-full h-full" />
+                                </div>
+
+                                {/* Header */}
+                                <div className="flex items-start justify-between mb-6 relative">
+                                    <div className={`p-4 bg-gradient-to-r ${project.color} rounded-2xl shadow-lg`}>
+                                        <project.icon className="w-7 h-7 text-white" />
+                                    </div>
+                                    <motion.button
+                                        whileHover={{ scale: 1.1, rotate: 45 }}
+                                        className="p-2 text-slate-500 hover:text-white transition-colors"
+                                    >
+                                        <ExternalLink className="w-5 h-5" />
+                                    </motion.button>
+                                </div>
+
+                                {/* Content */}
+                                <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-amber-400 transition-colors">
+                                    {project.title}
+                                </h3>
+                                <p className="text-slate-400 leading-relaxed mb-6">
+                                    {project.description}
+                                </p>
+
+                                {/* Stats */}
+                                <div className="flex gap-4 mb-6">
+                                    {Object.entries(project.stats).map(([key, value]) => (
+                                        <div key={key} className="px-4 py-2 bg-white/5 rounded-xl">
+                                            <p className="text-white font-bold">{value}</p>
+                                            <p className="text-slate-500 text-xs capitalize">{key}</p>
+                                        </div>
+                                    ))}
+                                </div>
+
+                                {/* Tech Stack */}
+                                <div className="flex flex-wrap gap-2">
+                                    {project.tech.map((tech) => (
+                                        <span
+                                            key={tech}
+                                            className="px-3 py-1.5 bg-white/5 border border-white/10 text-slate-400 text-sm rounded-lg hover:text-white hover:border-white/20 transition-all"
+                                        >
+                                            {tech}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+                        </motion.div>
+                    ))}
+                </div>
+
+                {/* View More */}
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    viewport={{ once: true }}
+                    className="text-center mt-12"
+                >
+                    <motion.a
+                        href="https://github.com/Anil-Gajavelli"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        whileHover={{ scale: 1.05 }}
+                        className="inline-flex items-center gap-2 px-6 py-3 bg-white/5 border border-white/10 rounded-xl text-slate-400 hover:text-white hover:border-white/20 transition-all"
+                    >
+                        <Github className="w-5 h-5" />
+                        View More on GitHub
+                        <ArrowUpRight className="w-4 h-4" />
+                    </motion.a>
+                </motion.div>
+            </div>
+        </section>
+    );
+};
+
+// ============================================
+// EXPERIENCE SECTION
+// ============================================
+
+const ExperienceSection = () => {
+    const experiences = [
+        {
+            title: 'Data Science Intern',
+            company: 'Bapatla Engineering College',
+            location: 'Bapatla, AP',
+            date: 'May 2025 – Jun 2025',
+            type: 'Internship',
+            description: 'Completed comprehensive training in ML algorithms, statistical analysis, and data visualization using Python libraries.',
+            skills: ['Python', 'Pandas', 'NumPy', 'Scikit-learn', 'Matplotlib'],
+            color: 'from-amber-500 to-orange-600',
+        },
+        {
+            title: 'Full Stack Java Developer Intern',
+            company: 'Bapatla Engineering College',
+            location: 'Bapatla, AP',
+            date: 'Jun 2024',
+            type: 'Internship',
+            description: 'Gained hands-on experience with Spring Framework, RESTful web services, and enterprise application development.',
+            skills: ['Spring Boot', 'Hibernate', 'REST APIs', 'MVC'],
+            color: 'from-purple-500 to-violet-600',
+        },
+        {
+            title: 'Technical Training',
+            company: 'Bapatla Engineering College',
+            location: 'Bapatla, AP',
+            date: '2024',
+            type: 'Training',
+            description: 'Participated in specialized training program enhancing programming skills and learning agile development practices.',
+            skills: ['Agile', 'Git', 'Team Collaboration'],
+            color: 'from-emerald-500 to-green-600',
+        },
+    ];
+
+    return (
+        <section id="experience" className="py-32 relative">
+            <div className="max-w-5xl mx-auto px-6 lg:px-8">
+                {/* Section Header */}
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="text-center mb-20"
+                >
+                    <span className="inline-flex items-center gap-2 px-4 py-2 bg-pink-500/10 border border-pink-500/20 rounded-full text-pink-400 text-sm font-medium mb-6">
+                        <Briefcase className="w-4 h-4" />
+                        My Journey
+                    </span>
+                    <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
+                        Work <span className="bg-gradient-to-r from-pink-400 to-rose-500 bg-clip-text text-transparent">Experience</span>
+                    </h2>
+                    <p className="text-slate-500 text-lg max-w-2xl mx-auto">
+                        Professional experiences that shaped my career
+                    </p>
+                </motion.div>
+
+                {/* Timeline */}
+                <div className="relative">
+                    {/* Timeline Line */}
+                    <div className="absolute left-8 lg:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-amber-500 via-purple-500 to-emerald-500" />
+
+                    {/* Experience Items */}
+                    <div className="space-y-12">
+                        {experiences.map((exp, index) => (
+                            <motion.div
+                                key={exp.title}
+                                initial={{ opacity: 0, y: 30 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: index * 0.2 }}
+                                className={`relative flex flex-col lg:flex-row gap-8 ${
+                                    index % 2 === 0 ? 'lg:flex-row-reverse' : ''
+                                }`}
+                            >
+                                {/* Timeline Dot */}
+                                <div className="absolute left-8 lg:left-1/2 w-4 h-4 -translate-x-1/2 mt-2">
+                                    <div className={`w-full h-full bg-gradient-to-r ${exp.color} rounded-full`} />
+                                    <div className={`absolute inset-0 bg-gradient-to-r ${exp.color} rounded-full animate-ping opacity-30`} />
+                                </div>
+
+                                {/* Content */}
+                                <div className={`flex-1 pl-16 lg:pl-0 ${index % 2 === 0 ? 'lg:pr-20 lg:text-right' : 'lg:pl-20'}`}>
+                                    <motion.div
+                                        whileHover={{ scale: 1.02 }}
+                                        className="bg-gradient-to-br from-slate-900/90 to-slate-950/90 backdrop-blur-sm border border-white/10 rounded-2xl p-6 lg:p-8 hover:border-white/20 transition-all"
+                                    >
+                                        <div className={`flex items-center gap-3 mb-4 ${index % 2 === 0 ? 'lg:justify-end' : ''}`}>
+                                            <span className={`px-3 py-1 bg-gradient-to-r ${exp.color} text-white text-xs font-medium rounded-full`}>
+                                                {exp.type}
+                                            </span>
+                                            <span className="text-slate-500 text-sm flex items-center gap-1">
+                                                <Clock className="w-3 h-3" />
+                                                {exp.date}
+                                            </span>
+                                        </div>
+
+                                        <h3 className="text-xl font-bold text-white mb-2">{exp.title}</h3>
+                                        <p className="text-amber-400 font-medium mb-1">{exp.company}</p>
+                                        <p className="text-slate-500 text-sm mb-4 flex items-center gap-1 ${index % 2 === 0 ? 'lg:justify-end' : ''}">
+                                            <MapPin className="w-3 h-3" />
+                                            {exp.location}
+                                        </p>
+
+                                        <p className="text-slate-400 mb-6">{exp.description}</p>
+
+                                        <div className={`flex flex-wrap gap-2 ${index % 2 === 0 ? 'lg:justify-end' : ''}`}>
+                                            {exp.skills.map((skill) => (
+                                                <span
+                                                    key={skill}
+                                                    className="px-3 py-1 bg-white/5 border border-white/10 text-slate-400 text-sm rounded-lg"
+                                                >
+                                                    {skill}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </motion.div>
+                                </div>
+
+                                {/* Spacer */}
+                                <div className="hidden lg:block flex-1" />
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+};
+
+// ============================================
+// CONTACT SECTION
+// ============================================
+
+const ContactSection = () => {
+    const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [isSubmitted, setIsSubmitted] = useState(false);
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setIsSubmitting(true);
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        setIsSubmitting(false);
+        setIsSubmitted(true);
+        setTimeout(() => {
+            setIsSubmitted(false);
+            setFormData({ name: '', email: '', subject: '', message: '' });
+        }, 3000);
+    };
+
+    const contactInfo = [
+        { icon: Mail, label: 'Email', value: 'anilgajavelli@gmail.com', href: 'mailto:anilgajavelli@gmail.com', color: 'from-red-500 to-pink-600' },
+        { icon: Phone, label: 'Phone', value: '+91 9121754035', href: 'tel:+919121754035', color: 'from-emerald-500 to-green-600' },
+        { icon: MapPin, label: 'Location', value: 'Gurazala, Andhra Pradesh', href: null, color: 'from-blue-500 to-cyan-600' },
+    ];
+
+    return (
+        <section id="contact" className="py-32 relative">
+            <div className="max-w-7xl mx-auto px-6 lg:px-8">
+                {/* Section Header */}
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="text-center mb-20"
+                >
+                    <span className="inline-flex items-center gap-2 px-4 py-2 bg-blue-500/10 border border-blue-500/20 rounded-full text-blue-400 text-sm font-medium mb-6">
+                        <Mail className="w-4 h-4" />
+                        Get In Touch
+                    </span>
+                    <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
+                        Let's <span className="bg-gradient-to-r from-blue-400 to-cyan-500 bg-clip-text text-transparent">Connect</span>
+                    </h2>
+                    <p className="text-slate-500 text-lg max-w-2xl mx-auto">
+                        Have a project in mind? Let's discuss how we can work together
+                    </p>
+                </motion.div>
+
+                <div className="grid lg:grid-cols-5 gap-12">
+                    {/* Contact Info */}
+                    <motion.div
+                        initial={{ opacity: 0, x: -30 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        className="lg:col-span-2 space-y-6"
+                    >
+                        {/* Info Cards */}
+                        {contactInfo.map((info, index) => (
+                            <motion.div
+                                key={info.label}
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: index * 0.1 }}
+                                whileHover={{ x: 10 }}
+                            >
+                                {info.href ? (
+                                    <a
+                                        href={info.href}
+                                        className="flex items-center gap-4 p-5 bg-white/5 border border-white/10 rounded-2xl hover:border-white/20 transition-all group"
+                                    >
+                                        <div className={`p-3 bg-gradient-to-r ${info.color} rounded-xl shadow-lg`}>
+                                            <info.icon className="w-6 h-6 text-white" />
+                                        </div>
+                                        <div>
+                                            <p className="text-slate-500 text-sm">{info.label}</p>
+                                            <p className="text-white font-medium group-hover:text-amber-400 transition-colors">{info.value}</p>
+                                        </div>
+                                    </a>
+                                ) : (
+                                    <div className="flex items-center gap-4 p-5 bg-white/5 border border-white/10 rounded-2xl">
+                                        <div className={`p-3 bg-gradient-to-r ${info.color} rounded-xl shadow-lg`}>
+                                            <info.icon className="w-6 h-6 text-white" />
+                                        </div>
+                                        <div>
+                                            <p className="text-slate-500 text-sm">{info.label}</p>
+                                            <p className="text-white font-medium">{info.value}</p>
+                                        </div>
+                                    </div>
+                                )}
+                            </motion.div>
+                        ))}
+
+                        {/* Social Links */}
+                        <div className="pt-6">
+                            <p className="text-slate-500 text-sm mb-4">Follow me on</p>
+                            <div className="flex gap-3">
+                                {[
+                                    { icon: Github, href: "https://github.com/Anil-Gajavelli", color: "hover:bg-slate-700" },
+                                    { icon: Linkedin, href: "https://linkedin.com/in/anil-gajavelli", color: "hover:bg-blue-600" },
+                                ].map((social, index) => (
+                                    <motion.a
+                                        key={index}
+                                        href={social.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        whileHover={{ scale: 1.1, y: -3 }}
+                                        whileTap={{ scale: 0.9 }}
+                                        className={`p-4 bg-white/5 border border-white/10 rounded-xl text-slate-400 hover:text-white ${social.color} transition-all`}
+                                    >
+                                        <social.icon className="w-6 h-6" />
+                                    </motion.a>
+                                ))}
+                            </div>
+                        </div>
+                    </motion.div>
+
+                    {/* Contact Form */}
+                    <motion.div
+                        initial={{ opacity: 0, x: 30 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
+                        className="lg:col-span-3"
+                    >
+                        <div className="bg-gradient-to-br from-slate-900/90 to-slate-950/90 backdrop-blur-sm border border-white/10 rounded-3xl p-8 lg:p-10">
+                            {isSubmitted ? (
+                                <motion.div
+                                    initial={{ opacity: 0, scale: 0.8 }}
+                                    animate={{ opacity: 1, scale: 1 }}
+                                    className="text-center py-12"
+                                >
+                                    <div className="w-20 h-20 bg-gradient-to-r from-emerald-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                                        <CheckCircle className="w-10 h-10 text-white" />
+                                    </div>
+                                    <h3 className="text-2xl font-bold text-white mb-2">Message Sent!</h3>
+                                    <p className="text-slate-400">Thank you for reaching out. I'll get back to you soon!</p>
+                                </motion.div>
+                            ) : (
+                                <form onSubmit={handleSubmit} className="space-y-6">
+                                    <div className="grid sm:grid-cols-2 gap-6">
+                                        <div className="space-y-2">
+                                            <label className="text-slate-400 text-sm font-medium">Your Name</label>
+                                            <Input
+                                                value={formData.name}
+                                                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                                                placeholder="John Doe"
+                                                required
+                                                className="h-12 bg-white/5 border-white/10 text-white placeholder:text-slate-600 focus:border-amber-500/50 rounded-xl"
+                                            />
+                                        </div>
+                                        <div className="space-y-2">
+                                            <label className="text-slate-400 text-sm font-medium">Email Address</label>
+                                            <Input
+                                                type="email"
+                                                value={formData.email}
+                                                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                                                placeholder="john@example.com"
+                                                required
+                                                className="h-12 bg-white/5 border-white/10 text-white placeholder:text-slate-600 focus:border-amber-500/50 rounded-xl"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div className="space-y-2">
+                                        <label className="text-slate-400 text-sm font-medium">Subject</label>
+                                        <Input
+                                            value={formData.subject}
+                                            onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                                            placeholder="Project Collaboration"
+                                            required
+                                            className="h-12 bg-white/5 border-white/10 text-white placeholder:text-slate-600 focus:border-amber-500/50 rounded-xl"
+                                        />
+                                    </div>
+                                    <div className="space-y-2">
+                                        <label className="text-slate-400 text-sm font-medium">Message</label>
+                                        <Textarea
+                                            value={formData.message}
+                                            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                                            placeholder="Tell me about your project..."
+                                            required
+                                            rows={5}
+                                            className="bg-white/5 border-white/10 text-white placeholder:text-slate-600 focus:border-amber-500/50 rounded-xl resize-none"
+                                        />
+                                    </div>
+                                    <motion.button
+                                        type="submit"
+                                        disabled={isSubmitting}
+                                        whileHover={{ scale: 1.02 }}
+                                        whileTap={{ scale: 0.98 }}
+                                        className="w-full h-14 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-semibold rounded-xl shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                                    >
+                                        {isSubmitting ? (
+                                            <span className="flex items-center gap-2">
+                                                <motion.div
+                                                    animate={{ rotate: 360 }}
+                                                    transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                                                    className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full"
+                                                />
+                                                Sending...
+                                            </span>
+                                        ) : (
+                                            <>
+                                                Send Message
+                                                <Send className="w-5 h-5" />
+                                            </>
+                                        )}
+                                    </motion.button>
+                                </form>
+                            )}
+                        </div>
+                    </motion.div>
+                </div>
+            </div>
+        </section>
+    );
+};
+
+// ============================================
+// FOOTER
+// ============================================
+
+const Footer = () => {
+    return (
+        <footer className="py-12 border-t border-white/5">
+            <div className="max-w-7xl mx-auto px-6 lg:px-8">
+                <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center">
+                            <span className="text-white font-bold">A</span>
+                        </div>
+                        <div>
+                            <p className="text-white font-semibold">Anil Kumar Gajavelli</p>
+                            <p className="text-slate-500 text-sm">Full-Stack Developer</p>
+                        </div>
+                    </div>
+
+                    <p className="text-slate-500 text-sm">
+                        © {new Date().getFullYear()} All rights reserved.
+                    </p>
+
+                    <div className="flex items-center gap-2 text-slate-500 text-sm">
+                        <span>Made with</span>
+                        <Heart className="w-4 h-4 text-red-500 fill-red-500" />
+                        <span>in India</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    );
+};
+
+// ============================================
+// MAIN COMPONENT
+// ============================================
+
+export default function Home() {
+    const [activeSection, setActiveSection] = useState('home');
+
+    useEffect(() => {
+        const handleScroll = () => {
+            const sections = ['home', 'about', 'skills', 'projects', 'experience', 'contact'];
+            const scrollPosition = window.scrollY + 300;
+
+            for (const section of sections) {
+                const element = document.getElementById(section);
+                if (element) {
+                    const { offsetTop, offsetHeight } = element;
+                    if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+                        setActiveSection(section);
+                        break;
+                    }
+                }
+            }
+        };
+
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    return (
+        <div className="bg-slate-950 text-white min-h-screen relative overflow-x-hidden">
+            <style>{`
+                html {
+                    scroll-behavior: smooth;
+                }
+                
+                ::-webkit-scrollbar {
+                    width: 8px;
+                }
+                ::-webkit-scrollbar-track {
+                    background: #0f172a;
+                }
+                ::-webkit-scrollbar-thumb {
+                    background: linear-gradient(to bottom, #f59e0b, #ea580c);
+                    border-radius: 4px;
+                }
+                ::-webkit-scrollbar-thumb:hover {
+                    background: linear-gradient(to bottom, #fbbf24, #f97316);
+                }
+                
+                ::selection {
+                    background: rgba(251, 146, 60, 0.3);
+                    color: white;
+                }
+            `}</style>
+
+            <AnimatedBackground />
+            <Navigation activeSection={activeSection} />
+            
+            <main className="relative z-10">
+                <HeroSection />
+                <AboutSection />
+                <SkillsSection />
+                <ProjectsSection />
+                <ExperienceSection />
+                <ContactSection />
+            </main>
+
+            <Footer />
+        </div>
+    );
+}
